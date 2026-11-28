@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nextora | Modern Business Solutions</title>
+
+    <!-- CSS START -->
+    <style>
+
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #e9eaf0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 35px;
+        }
+
+        /* Main Container */
+        .main-container {
+            width: 100%;
+            max-width: 1450px;
+            min-height: 700px;
+            background-color: #fffefa;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Green Background */
+        .green-background {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 30%;
+            height: 100%;
+            background-color: #17675c;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            position: relative;
+            z-index: 2;
+            height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 9%;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            color: #111;
+        }
+
+        /* Navigation Links */
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ed704c;
+        }
+
+        /* Login and Signup */
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .login {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .signup {
+            background-color: white;
+            color: #222;
+            padding: 13px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            min-height: 470px;
+            padding: 20px 9%;
+        }
+
+        .hero-content {
+            width: 55%;
+        }
+
+        .hero-content h1 {
+            font-size: 58px;
+            line-height: 1.2;
+            font-weight: 500;
+            color: #101010;
+            margin-bottom: 25px;
+        }
+
+        .hero-content p {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #555;
+            max-width: 470px;
+            margin-bottom: 30px;
+        }
+
+        /* Buttons */
+        .hero-buttons {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .get-started {
+            background-color: #f16d4c;
+            color: white;
+            text-decoration: none;
+            padding: 16px 30px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .get-started:hover {
+            background-color: #d95030;
+        }
+
+        .explore {
+            color: #222;
+            text-decoration: none;
+            border-bottom: 1px solid #222;
+            padding-bottom: 4px;
+        }
+
+        /* Right Image */
+        .hero-image {
+            width: 46%;
+            position: relative;
+            margin-left: -5px;
+            margin-top: 35px;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 490px;
+            object-fit: cover;
+            border-radius: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Members Badge */
+        .members {
+            position: absolute;
+            top: -20px;
+            left: 0;
+            z-index: 2;
+            background-color: #17675c;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            font-size: 14px;
+            box-shadow: 0 4px 10px #0002;
+        }
+
+        .members span {
+            margin-right: 8px;
+        }
+
+        /* Company Logos */
+        .brands {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 75px;
+            padding: 35px 9%;
+            color: #777;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .webflow {
+            font-style: italic;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1000px) {
+
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .hero {
+                padding: 20px 5%;
+            }
+
+            .hero-content h1 {
+                font-size: 43px;
+            }
+
+            .brands {
+                gap: 30px;
+                padding: 30px 5%;
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 700px) {
+
+            body {
+                padding: 10px;
+            }
+
+            .main-container {
+                min-height: auto;
+            }
+
+            .green-background {
+                display: none;
+            }
+
+            .navbar {
+                height: auto;
+                padding: 25px;
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+
+            .nav-links {
+                width: 100%;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .auth-buttons .login {
+                color: #222;
+            }
+
+            .hero {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 30px 25px;
+            }
+
+            .hero-content {
+                width: 100%;
+            }
+
+            .hero-content h1 {
+                font-size: 38px;
+            }
+
+            .hero-content p {
+                font-size: 15px;
+            }
+
+            .hero-image {
+                width: 100%;
+                margin: 50px 0 20px;
+            }
+
+            .hero-image img {
+                height: 320px;
+            }
+
+            .brands {
+                flex-wrap: wrap;
+                gap: 25px;
+                padding: 25px;
+                font-size: 17px;
+            }
+        }
+
+    </style>
+    <!-- CSS END -->
+
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <div class="green-background"></div>
+
+        <!-- Navigation Bar -->
+        <header class="navbar">
+
+            <div class="logo">Nextora.</div>
+
+            <nav class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">About Us</a>
+                <a href="#">Services</a>
+                <a href="#">Projects</a>
+                <a href="#">Blog</a>
+                <a href="#">Pricing</a>
+            </nav>
+
+            <div class="auth-buttons">
+                <a href="#" class="login">Log in</a>
+                <a href="#" class="signup">Sign up</a>
+            </div>
+
+        </header>
+
+        <!-- Main Hero Section -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <h1>
+                    Empower Your<br>
+                    Business with<br>
+                    Modern Solutions
+                </h1>
+
+                <p>
+                    Drive growth, enhance productivity, and achieve more
+                    with our innovative services tailored for modern enterprises.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#" class="get-started">
+                        Get Started
+                    </a>
+
+                    <a href="#" class="explore">
+                        Explore Services
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Image Section -->
+            <div class="hero-image">
+
+                <div class="members">
+                    <span>👥</span>
+                    Active 2k Members
+                </div>
+
+                <img
+                    src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900"
+                    alt="Woman working on laptop">
+
+            </div>
+
+        </section>
+
+        <!-- Brand Section -->
+        <section class="brands">
+
+            <div>◉ Ovalism</div>
+
+            <div>◯ Orbital</div>
+
+            <div class="webflow">webflow</div>
+
+            <div>◉ Creative</div>
+
+        </section>
+
+    </div>
+
+    <!-- JAVASCRIPT START -->
+    <script>
+
+        // Select all navigation links
+        const navLinks = document.querySelectorAll(".nav-links a");
+
+        // Display message when navigation links are clicked
+        navLinks.forEach(function(link) {
+
+            link.addEventListener("click", function(event) {
+
+                event.preventDefault();
+
+                alert("Welcome to Nextora - " + this.textContent);
+
+            });
+
+        });
+
+        // Get Started button
+        const getStarted = document.querySelector(".get-started");
+
+        getStarted.addEventListener("click", function(event) {
+
+            event.preventDefault();
+
+            alert("Thank you for choosing Nextora!");
+
+        });
+
+        // Explore Services button
+        const explore = document.querySelector(".explore");
+
+        explore.addEventListener("click", function(event) {
+
+            event.preventDefault();
+
+            alert("Explore our modern business solutions!");
+
+        });
+
+        // Login button
+        document.querySelector(".login").addEventListener("click", function(event) {
+
+            event.preventDefault();
+
+            alert("Login page coming soon!");
+
+        });
+
+        // Sign Up button
+        document.querySelector(".signup").addEventListener("click", function(event) {
+
+            event.preventDefault();
+
+            alert("Thank you for joining Nextora!");
+
+        });
+
+    </script>
+    <!-- JAVASCRIPT END -->
+
+</body>
+</html>
